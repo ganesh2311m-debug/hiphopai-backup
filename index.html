@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIP HOP AI - Free AI Video Maker &amp; Voice Assistant</title>
+<meta name="description" content="HIP HOP AI is a free AI video maker and voice assistant. Talk to AI, create videos with scenes, dialogue and subtitles, and download your video. Free plan: 5 videos per day. Pro: 300 videos per month.">
+<meta name="keywords" content="HIP HOP AI, AI video maker, free video maker, voice assistant, AI assistant, create videos online, video maker with subtitles">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HIP HOP AI - Free AI Video Maker">
+<meta property="og:description" content="Talk to your AI voice assistant and create videos with scenes, dialogue and subtitles. Free: 5 videos/day.">
+<meta property="og:site_name" content="HIP HOP AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HIP HOP AI - Free AI Video Maker">
+<meta name="twitter:description" content="Free AI voice assistant and video maker. Create and download videos in your browser.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HIP HOP AI","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"Free AI video maker and voice assistant. Create videos with scenes, dialogue and subtitles.","offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free plan: 5 videos per day"},{"@type":"Offer","price":"199","priceCurrency":"INR","description":"Pro plan: 300 videos per month"}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05070d;--panel:#0b101d;--panel2:#101827;--line:#1e2b45;--text:#eef4ff;--muted:#9db0cc;--cyan:#22d3ee;--blue:#2563eb;--yellow:#facc15;--green:#22c55e;--red:#ef4444}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,rgba(37,99,235,.35),transparent 60%),radial-gradient(700px 400px at 90% 110%,rgba(239,68,68,.18),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--cyan)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(5,7,13,.82);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.14em;font-size:20px}.logo span{color:var(--cyan)}
+.tag{color:var(--muted);font-size:13px}
+.nav .sp{flex:1}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--cyan)}
+.primary{background:linear-gradient(135deg,var(--blue),#0891b2);border:none;color:#fff}
+.gold{background:linear-gradient(135deg,#f59e0b,#facc15);color:#111;border:none}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px 60px}
+.hero{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(38px,7vw,72px);letter-spacing:.08em;font-weight:950}
+h1 span{color:var(--cyan);text-shadow:0 0 30px rgba(34,211,238,.7)}
+.sub{color:var(--muted);max-width:720px;margin:10px auto 0;line-height:1.6}
+.tabs{display:flex;gap:10px;justify-content:center;margin:24px 0;flex-wrap:wrap}
+.tabs button.active{background:linear-gradient(135deg,var(--blue),#0891b2);color:#fff;border:none}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.orbwrap{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px}
+.orb{width:230px;height:230px;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 45%,#e0fbff 0,#67e8f9 18%,#0891b2 42%,#0e3a5c 68%,transparent 72%);box-shadow:0 0 60px rgba(34,211,238,.75),0 0 140px rgba(37,99,235,.55),inset 0 0 60px rgba(255,255,255,.35);animation:breathe 3.2s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px dashed rgba(103,232,249,.55);animation:spin 14s linear infinite}
+.orb:after{inset:-48px;border-style:solid;border-color:rgba(37,99,235,.28) transparent;animation-duration:22s;animation-direction:reverse}
+.orb.listening{animation:pulse .8s ease-in-out infinite}
+.orb.speaking{animation:pulse .45s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{margin-top:44px;color:var(--muted);font-size:14px;min-height:20px;text-align:center}
+.subtitle{margin-top:10px;font-size:clamp(18px,3vw,26px);font-weight:800;color:var(--yellow);text-align:center;min-height:36px;line-height:1.35;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.mic{width:74px;height:74px;border-radius:50%;font-size:30px;background:linear-gradient(135deg,var(--blue),#0891b2);border:none;color:#fff;box-shadow:0 0 34px rgba(34,211,238,.5)}
+.chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:#1d4ed8;color:#fff;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+input,select,textarea{width:100%;background:#070c16;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(34,211,238,.5);border-color:var(--cyan)}
+.row input{flex:1;min-width:180px;width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips button{padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted)}
+h2{font-size:24px;margin-bottom:8px}h3{font-size:17px;margin:16px 0 8px}
+.muted{color:var(--muted);line-height:1.6;font-size:14px}
+label{font-size:13px;color:var(--muted);display:block;margin:12px 0 6px;font-weight:700}
+.scene{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;background:rgba(255,255,255,.02)}
+.scenehead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.scenehead b{letter-spacing:.06em}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:10px;display:none;background:#000}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:640px){.plan{grid-template-columns:1fr}}
+.planbox{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel2)}
+.planbox.pro{border-color:#f59e0b;box-shadow:0 0 30px rgba(245,158,11,.18)}
+.price{font-size:34px;font-weight:950;margin:6px 0}
+.planbox ul{list-style:none;color:var(--muted);line-height:2;font-size:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.15);color:#86efac;font-size:12px;font-weight:800}
+.badge.pro{background:rgba(250,204,21,.16);color:var(--yellow)}
+#preview{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;margin-top:16px;display:none}
+#preview .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+#preview video,#preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#preview .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:clamp(17px,3.4vw,28px);font-weight:900;color:#fff;text-shadow:0 2px 10px #000}
+#preview .ttl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:clamp(26px,5vw,46px);font-weight:950;text-shadow:0 4px 24px #000}
+.progress{height:10px;background:#0a1220;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px;display:none}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .box{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+footer{border-top:1px solid var(--line);padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8}
+.openlink{display:block;text-align:center;margin-top:12px;padding:14px;border:1px solid var(--cyan);border-radius:14px;font-weight:900;text-decoration:none;background:rgba(34,211,238,.08)}
+.small{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div><div class="logo">HIP HOP <span>AI</span></div><div class="tag">Pushing the limits 🔥</div></div>
+  <div class="sp"></div>
+  <span id="planBadge" class="badge">FREE PLAN</span>
+  <span id="userLabel" class="tag"></span>
+  <button id="loginBtn" type="button">Login</button>
+  <button id="logoutBtn" type="button" class="hidden">Logout</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>HIP HOP <span>AI</span></h1>
+    <p class="sub">Your personal AI voice assistant and free video maker. Talk to AI, build scenes with dialogue and subtitles, then download your video — right from your browser.</p>
+  </section>
+
+  <div class="tabs">
+    <button id="tabAssistant" type="button" class="active">🤖 AI Assistant</button>
+    <button id="tabMaker" type="button">🎬 Video Maker</button>
+  </div>
+
+  <!-- ASSISTANT -->
+  <section id="assistantView" class="grid">
+    <div class="card">
+      <div class="orbwrap">
+        <div id="orb" class="orb" aria-hidden="true"></div>
+        <div id="status" class="status">Tap the microphone and speak, or type below.</div>
+        <div id="subtitle" class="subtitle"></div>
+        <div class="controls">
+          <button id="micBtn" class="mic" type="button" aria-label="Talk to HIP HOP AI">🎙️</button>
+        </div>
+        <div class="controls">
+          <button id="stopBtn" type="button">⏹ Stop voice</button>
+          <button id="makerShortcut" type="button" class="primary">🎬 Make a video</button>
+        </div>
+        <div id="openLinkBox"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Chat with HIP HOP AI</h2>
+      <p class="muted">Ask for the time, a joke, motivation, simple maths, or say “open YouTube” and “make a video”.</p>
+      <div id="chat" class="chat" style="margin-top:14px"></div>
+      <form id="chatForm" class="row">
+        <input id="chatInput" type="text" placeholder="Type your message..." autocomplete="off">
+        <button class="primary" type="submit">Send</button>
+      </form>
+      <div class="chips">
+        <button type="button" data-say="Hello">Hello</button>
+        <button type="button" data-say="What is the time?">Time</button>
+        <button type="button" data-say="Tell me a joke">Joke</button>
+        <button type="button" data-say="Motivate me">Motivate me</button>
+        <button type="button" data-say="Open YouTube">Open YouTube</button>
+        <button type="button" data-say="Make a video">Make a video</button>
+      </div>
+      <p class="small">Voice input works best in Google Chrome. If the microphone is unavailable, typing always works.</p>
+    </div>
+  </section>
+
+  <!-- VIDEO MAKER -->
+  <section id="makerView" class="hidden">
+    <div class="card">
+      <h2>🎬 Video Maker</h2>
+      <p class="muted" id="limitText">Free plan: 5 videos per day.</p>
+      <div class="plan">
+        <div class="planbox">
+          <span class="badge">FREE</span>
+          <div class="price">₹0</div>
+          <ul><li>✅ 5 videos per day</li><li>✅ Scenes, dialogue &amp; subtitles</li><li>✅ Download without leaving this page</li></ul>
+        </div>
+        <div class="planbox pro">
+          <span class="badge pro">👑 PRO</span>
+          <div class="price">₹199<span style="font-size:15px;color:var(--muted)"> / month</span></div>
+          <ul><li>✅ 300 videos per month</li><li>✅ Valid for 30 days</li><li>✅ Everything in Free</li></ul>
+          <div class="row">
+            <a class="btn gold" target="_blank" rel="noopener" href="https://razorpay.me/@hiphopportfolioorder">👑 Go Pro ₹199</a>
+            <button id="paidBtn" type="button">I Paid — Activate Pro</button>
+          </div>
+        </div>
+      </div>
+
+      <label for="videoTitle">Video title</label>
+      <input id="videoTitle" type="text" placeholder="My Awesome Video" value="My Awesome Video">
+
+      <div id="scenes"></div>
+      <div class="row">
+        <button id="addSceneBtn" type="button">➕ Add scene</button>
+      </div>
+
+      <div id="preview"><div class="bg" id="previewBg"></div><div class="ttl hidden" id="previewTitle"></div><div class="cap" id="previewCap"></div></div>
+      <div class="progress" id="progress"><i id="progressBar"></i></div>
+      <p class="muted" id="makerStatus" style="margin-top:12px"></p>
+
+      <div class="row">
+        <button id="previewBtn" type="button">▶ Preview with voice</button>
+        <button id="createBtn" type="button" class="primary">⬇ Create &amp; Download Video</button>
+      </div>
+      <p class="small">Note: browsers cannot record the AI voice into the downloaded file, so the download contains background music and subtitles. The AI voice plays during Preview. Choose “My Voice” in a scene to record your own voice with the microphone while creating the video.</p>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <h2>About HIP HOP AI</h2>
+    <p class="muted">HIP HOP AI is a free AI video maker and voice assistant that runs in your web browser. Create videos scene by scene with your own images or videos, built-in animated backgrounds, dialogue, subtitles and music, then download the finished video. The Free plan includes 5 videos per day. HIP HOP AI Pro gives you 300 videos per month for ₹199.</p>
+  </section>
+</main>
+
+<footer>HIP HOP AI — Free AI Video Maker &amp; Voice Assistant<br>Create videos. Talk to AI. Pushing the limits 🔥</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal"><div class="box">
+  <h2>Login to HIP HOP AI</h2>
+  <p class="muted">Your login and Pro plan are saved on this device and browser.</p>
+  <label for="loginName">Your name</label>
+  <input id="loginName" type="text" placeholder="Your name" autocomplete="name">
+  <label for="loginEmail">Email</label>
+  <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email">
+  <div class="row"><button id="doLoginBtn" type="button" class="primary">Login</button><button type="button" data-close>Cancel</button></div>
+</div></div>
+
+<!-- PAID MODAL -->
+<div class="modal" id="paidModal"><div class="box">
+  <h2>👑 Activate Pro</h2>
+  <p class="muted">After paying ₹199, enter the payment ID from your payment receipt and the email you used. Pro unlocks for that login email on this device.</p>
+  <label for="payId">Payment ID</label>
+  <input id="payId" type="text" placeholder="Payment ID">
+  <label for="payEmail">Email</label>
+  <input id="payEmail" type="email" placeholder="you@example.com">
+  <div class="row"><button id="doPaidBtn" type="button" class="gold">Activate Pro</button><button type="button" data-close>Cancel</button></div>
+  <p class="small">Pro is stored on this device/browser and does not sync to another phone or browser.</p>
+</div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={
+  get(k,d){try{const v=localStorage.getItem("hiphopai_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("hiphopai_"+k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ---------- Login & plan ---------- */
+let user=store.get("user",null);
+function proData(){return store.get("pro",null)}
+function isPro(){
+  const p=proData();
+  return !!(p&&user&&p.email===user.email&&p.until>Date.now()&&p.left>0);
+}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function freeUsed(){const f=store.get("free",{day:"",count:0});return f.day===todayKey()?f.count:0}
+function remaining(){
+  if(isPro())return proData().left;
+  return Math.max(0,5-freeUsed());
+}
+function refreshAccount(){
+  $("userLabel").textContent=user?("Hi, "+user.name):"";
+  $("loginBtn").classList.toggle("hidden",!!user);
+  $("logoutBtn").classList.toggle("hidden",!user);
+  const pro=isPro();
+  $("planBadge").textContent=pro?"👑 PRO PLAN":"FREE PLAN";
+  $("planBadge").className="badge"+(pro?" pro":"");
+  if(pro){
+    const p=proData();
+    $("limitText").textContent="👑 Pro active for "+user.email+" — "+p.left+" / 300 videos left, valid till "+new Date(p.until).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+".";
+  }else{
+    $("limitText").textContent="Free plan: "+remaining()+" / 5 videos left today. Go Pro for 300 videos per month.";
+  }
+}
+$("loginBtn").onclick=()=>{$("loginModal").classList.add("open")};
+$("logoutBtn").onclick=()=>{user=null;store.set("user",null);refreshAccount();say("You have been logged out. See you soon!")};
+$("doLoginBtn").onclick=()=>{
+  const name=$("loginName").value.trim(),email=$("loginEmail").value.trim().toLowerCase();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert("Please enter your name and a valid email.");return}
+  user={name,email};store.set("user",user);
+  $("loginModal").classList.remove("open");refreshAccount();
+  say("Welcome, "+name+"! You are logged in to HIP HOP AI.");
+};
+$("paidBtn").onclick=()=>{
+  if(!user){$("loginModal").classList.add("open");return}
+  $("payEmail").value=user.email;$("paidModal").classList.add("open");
+};
+$("doPaidBtn").onclick=()=>{
+  const id=$("payId").value.trim(),email=$("payEmail").value.trim().toLowerCase();
+  if(!/^[A-Za-z0-9-]{6,}$/.test(id)){alert("Please enter a valid payment ID.");return}
+  if(!user||email!==user.email){alert("Please log in with the same email you used for payment.");return}
+  store.set("pro",{email,paymentId:id,left:300,until:Date.now()+30*24*60*60*1000});
+  $("paidModal").classList.remove("open");refreshAccount();
+  say("Congratulations! HIP HOP AI Pro is now active. You have 300 videos for 30 days.");
+};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("open"));
+
+/* ---------- Tabs ---------- */
+function showMaker(show){
+  $("makerView").classList.toggle("hidden",!show);
+  $("assistantView").classList.toggle("hidden",show);
+  $("tabMaker").classList.toggle("active",show);
+  $("tabAssistant").classList.toggle("active",!show);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("tabMaker").onclick=()=>showMaker(true);
+$("tabAssistant").onclick=()=>showMaker(false);
+$("makerShortcut").onclick=()=>showMaker(true);
+
+/* ---------- Assistant ---------- */
+const chat=$("chat");
+function addMsg(text,who){
+  const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
+let subTimer=null;
+function showSubtitle(text){
+  const words=text.split(/\s+/);let i=0;$("subtitle").textContent="";
+  clearInterval(subTimer);
+  subTimer=setInterval(()=>{i++;$("subtitle").textContent=words.slice(0,i).join(" ");if(i>=words.length)clearInterval(subTimer)},160);
+}
+let replyLang="en";
+function speak(text){
+  showSubtitle(text);
+  if(!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=replyLang==="ta"?"ta-IN":"en-IN";u.rate=1;u.pitch=0.75;
+  const voices=speechSynthesis.getVoices();
+  const v=voices.find(v=>/en[-_]IN/i.test(v.lang)&&/male|david|ravi/i.test(v.name))||voices.find(v=>/en[-_]IN/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+  if(v)u.voice=v;
+  u.onstart=()=>{$("orb").classList.add("speaking");$("status").textContent="HIP HOP AI is speaking..."};
+  u.onend=u.onerror=()=>{$("orb").classList.remove("speaking");$("status").textContent="Tap the microphone and speak, or type below."};
+  speechSynthesis.speak(u);
+}
+function say(text){addMsg(text,"ai");speak(text)}
+$("stopBtn").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();$("orb").classList.remove("speaking")};
+
+const jokes=[
+"Why did the computer go to the doctor? Because it had a virus!",
+"Why do programmers prefer dark mode? Because light attracts bugs!",
+"Why did the smartphone go to school? To become a little smarter!",
+"What did one wall say to the other wall? I will meet you at the corner!"
+];
+const quotes=[
+"Success starts with one small step today. Keep going!",
+"Do not wait for the perfect moment. Start now and make it perfect.",
+"Your only limit is the one you accept. Push beyond it!",
+"Small progress every day creates big results."
+];
+function openSite(name,url){
+  $("openLinkBox").innerHTML='<a class="openlink" href="'+url+'" target="_blank" rel="noopener">▶ Open '+name+' — Tap Here</a>';
+  const w=window.open(url,"_blank");
+  if(replyLang==="ta")say(w?(name+" open pandren bro."):(name+" open panna keezha iruka button-a tap pannu bro."));
+  else say(w?("Opening "+name+" for you."):("Your browser blocked the popup. Tap the Open "+name+" button below."));
+}
+const tanglishWords=/\b(epdi|eppadi|iruka|irukka|irukeenga|pannu|pannunga|panna|pannalam|venum|vendam|illa|illai|aama|seri|sari|bro|enna|eppo|enga|yaar|neenga|nee|naan|enaku|enakku|unakku|sol| sollu|sollunga|kudu|kudunga|paaru|paathu|theriyum|theriyala|mudiyum|mudiyadhu|aagum|aachu|vandhu|po|ponga|va|vaanga|saptiya|sapda|nalla|romba|konjam|ippo|aprom|apram|innaiku|naalaiku|nethu|kaalai|maalai|nightu|velai|kaasu|panam|free|pro|video|create|open|close|play|stop|time|date|joke|motivate|thank|thanks|bye|hi|hello)\b/i;
+const strongTanglish=/\b(epdi|eppadi|iruka|irukka|pannu|pannunga|venum|vendam|aama|enna|eppo|enga|yaar|enaku|enakku|unakku|sollu|sollunga|kudu|paaru|theriyala|mudiyadhu|aachu|saptiya|romba|konjam|ippo|aprom|innaiku|naalaiku|nethu)\b/i;
+function isTanglish(t){return strongTanglish.test(t)||(/\b(bro|seri|sari|illa|nalla|panna|pannalam|mudiyum|aagum)\b/i.test(t)&&tanglishWords.test(t))}
+const jokesTa=["Computer doctor kita yen poachu? Virus vandhuduchu bro!","Programmer dark mode yen use pandraanga? Light vandha bugs varum!","Phone school-ku yen poachu? Konjam smart aaga dhaan!"];
+const quotesTa=["Innaiku oru chinna step eduthale podhum bro, success start aagum!","Perfect time-ku wait pannaadha, ippove start pannu!","Un limit nee dhaan bro, adha thaandi po!"];
+function reply(raw){
+  const t=raw.toLowerCase().trim();
+  const ta=isTanglish(t); replyLang=ta?"ta":"en";
+  const name=user?", "+user.name:"";
+  if(/\b(hi|hello|hey|vanakkam)\b/.test(t)||t.includes("epdi iruka")||t.includes("eppadi iruka")||t.includes("epdi irukka"))
+    return say(ta?("Vanakkam"+name+" bro! Naan nalla iruken. Nee epdi iruka? Enna help venum?"):("Hello"+name+"! I am HIP HOP AI, your personal assistant. How can I help you today?"));
+  if(t.includes("who are you")||t.includes("your name")||t.includes("nee yaar")||t.includes("un peru")||t.includes("unga peru"))
+    return say(ta?"Naan HIP HOP AI bro, un personal AI assistant and video maker.":"I am HIP HOP AI, your personal AI voice assistant and video maker.");
+  if(t.includes("time")||t.includes("mani")||t.includes("neram"))
+    return say(ta?("Ippo mani "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+" bro."):("The time is "+new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})));
+  if(t.includes("date")||t.includes("today")||t.includes("innaiku")||t.includes("iniki"))
+    return say(ta?("Innaiku "+new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" bro."):("Today is "+new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})));
+  if(t.includes("joke")||t.includes("comedy"))return say(ta?jokesTa[Math.floor(Math.random()*jokesTa.length)]:jokes[Math.floor(Math.random()*jokes.length)]);
+  if(t.includes("motivat")||t.includes("quote"))return say(ta?quotesTa[Math.floor(Math.random()*quotesTa.length)]:quotes[Math.floor(Math.random()*quotes.length)]);
+  if(t.includes("make a video")||t.includes("video maker")||t.includes("create video")||t.includes("video create")||t.includes("video pannu")||t.includes("video panna")||t.includes("video venum")){showMaker(true);return say(ta?"Video Maker open pandren bro. Scene, dialogue, image add panni video create pannu.":"Opening the Video Maker. Add your scenes, dialogue and images, then create your video.")}
+  if(t.includes("youtube"))return openSite("YouTube","https://www.youtube.com");
+  if(t.includes("facebook"))return openSite("Facebook","https://www.facebook.com");
+  if(t.includes("instagram")||t.includes("insta"))return openSite("Instagram","https://www.instagram.com");
+  if(t.includes("google"))return openSite("Google","https://www.google.com");
+  if(t.includes("pro")||t.includes("price")||t.includes("plan")||t.includes("evlo")||t.includes("kaasu"))
+    return say(ta?"Free plan-la daily 5 videos bro. Pro ₹199/month, 300 videos varum. Video Maker tab-la Go Pro click pannu.":"The Free plan gives you 5 videos per day. HIP HOP AI Pro is 199 rupees per month for 300 videos. Open the Video Maker tab to go Pro.");
+  if(t.includes("thank")||t.includes("nandri"))return say(ta?"Welcome bro! Eppo venumnaalum kelu.":"You are welcome! I am always here to help you.");
+  if(t.includes("bye")||t.includes("poitu varen")||t.includes("poren"))return say(ta?"Seri bro, paakalaam!":"Goodbye! Come back soon.");
+  if(t.includes("saptiya")||t.includes("saaptiya"))return say(ta?"Naan AI bro, saapda mudiyadhu. Nee saptiya?":"I am an AI, I cannot eat. Have you eaten?");
+  if(t.includes("enna pandra")||t.includes("enna panra"))return say(ta?"Unkuda pesitu iruken bro. Video create panna help pannava?":"I am talking with you. Shall I help you make a video?");
+  const math=t.replace(/what is|calculate|evlo|=/g,"").trim();
+  if(/^[0-9+\-*/().\s]+$/.test(math)&&/[+\-*/]/.test(math)){
+    try{const val=Function('"use strict";return('+math+")")();if(isFinite(val))return say(ta?("Answer "+(Math.round(val*10000)/10000)+" bro."):("The answer is "+(Math.round(val*10000)/10000)))}catch(e){}
+  }
+  if(t.startsWith("search ")){
+    const q=encodeURIComponent(raw.slice(7));
+    return openSite("Google Search","https://www.google.com/search?q="+q);
+  }
+  say(ta?("Puriyudhu bro: "+raw+". Time, joke, motivation, maths, website open, video create — idhellam panna mudiyum. 'Video create pannu' nu sollu."):("I heard you say: "+raw+". I can tell the time, share a joke, motivate you, do simple maths, open websites, or help you make a video. Try saying: make a video."));
+}
+function handleUserText(text){
+  if(!text.trim())return;
+  addMsg(text,"me");reply(text);
+}
+$("chatForm").onsubmit=e=>{e.preventDefault();const v=$("chatInput").value;$("chatInput").value="";handleUserText(v)};
+document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>handleUserText(b.dataset.say));
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null;
+$("micBtn").onclick=()=>{
+  if(!SR){$("status").textContent="Voice input is not available in this browser. Please use Google Chrome, or type your message below.";say("Voice input is not available in this browser. Please type your message.");return}
+  if(recog){recog.stop();return}
+  recog=new SR();recog.lang="en-IN";recog.interimResults=true;
+  recog.onstart=()=>{$("orb").classList.add("listening");$("status").textContent="Listening... speak now."};
+  recog.onresult=e=>{
+    let final="",interim="";
+    for(const r of e.results){if(r.isFinal)final+=r[0].transcript;else interim+=r[0].transcript}
+    $("subtitle").textContent=interim||final;
+    if(final)handleUserText(final);
+  };
+  recog.onerror=e=>{$("status").textContent="Microphone error: "+e.error+". Please allow microphone access or type below."};
+  recog.onend=()=>{$("orb").classList.remove("listening");recog=null};
+  recog.start();
+};
+
+/* ---------- Video Maker ---------- */
+const backgrounds={
+  sunset:"linear-gradient(180deg,#2b1055,#7597de 45%,#ff7e5f 75%,#feb47b)",
+  park:"linear-gradient(180deg,#0f2027,#2c7a4b 60%,#7bc96f)",
+  night:"linear-gradient(180deg,#020617,#1e1b4b 60%,#312e81)",
+  rain:"linear-gradient(180deg,#334155,#64748b 60%,#94a3b8)",
+  beach:"linear-gradient(180deg,#38bdf8,#7dd3fc 45%,#fde68a)",
+  city:"linear-gradient(180deg,#111827,#374151 55%,#f59e0b 130%)",
+  love:"linear-gradient(180deg,#4a044e,#be185d 60%,#fb7185)"
+};
+const bgEmoji={sunset:"🌅",park:"🌳",night:"🌙",rain:"🌧️",beach:"🏖️",city:"🌆",love:"❤️"};
+let scenes=[];
+function newScene(){
+  return {bg:"sunset",text:"",dialogue:"",voice:"boy",mediaUrl:"",mediaType:"",fileName:""};
+}
+function renderScenes(){
+  const box=$("scenes");box.innerHTML="";
+  scenes.forEach((s,i)=>{
+    const d=document.createElement("div");d.className="scene";
+    d.innerHTML=
+    '<div class="scenehead"><b>SCENE '+(i+1)+'</b>'+(scenes.length>1?'<button type="button" data-del="'+i+'">🗑 Remove</button>':"")+'</div>'+
+    '<div class="cols"><div><label>Background</label><select data-f="bg">'+
+      Object.keys(backgrounds).map(k=>'<option value="'+k+'"'+(s.bg===k?" selected":"")+'>'+bgEmoji[k]+" "+k[0].toUpperCase()+k.slice(1)+"</option>").join("")+
+    '</select></div><div><label>Voice</label><select data-f="voice">'+
+      '<option value="boy"'+(s.voice==="boy"?" selected":"")+'>Boy voice</option>'+
+      '<option value="girl"'+(s.voice==="girl"?" selected":"")+'>Girl voice</option>'+
+      '<option value="mine"'+(s.voice==="mine"?" selected":"")+'>My Voice (microphone)</option>'+
+    '</select></div></div>'+
+    '<label>Add image or video (optional)</label><input type="file" accept="image/*,video/*" data-f="file">'+
+    (s.fileName?'<p class="small">Selected: '+s.fileName.replace(/</g,"&lt;")+"</p>":"")+
+    (s.mediaUrl&&s.mediaType==="image"?'<img class="thumb" style="display:block" src="'+s.mediaUrl+'" alt="">':"")+
+    (s.mediaUrl&&s.mediaType==="video"?'<video class="thumb" style="display:block" src="'+s.mediaUrl+'" muted loop playsinline></video>':"")+
+    '<label>Scene text (shown on video)</label><input type="text" data-f="text" placeholder="Scene text" value="'+s.text.replace(/"/g,"&quot;")+'">'+
+    '<label>Dialogue (spoken in preview)</label><input type="text" data-f="dialogue" placeholder="Type the dialogue" value="'+s.dialogue.replace(/"/g,"&quot;")+'">';
+    d.querySelectorAll("[data-f]").forEach(el=>{
+      el.oninput=el.onchange=()=>{
+        const f=el.dataset.f;
+        if(f==="file"){
+          const file=el.files[0];if(!file)return;
+          if(s.mediaUrl)URL.revokeObjectURL(s.mediaUrl);
+          s.mediaUrl=URL.createObjectURL(file);
+          s.mediaType=file.type.startsWith("video")?"video":"image";
+          s.fileName=file.name;renderScenes();
+        }else{s[f]=el.value}
+      };
+    });
+    const del=d.querySelector("[data-del]");
+    if(del)del.onclick=()=>{scenes.splice(i,1);renderScenes()};
+    box.appendChild(d);
+  });
+}
+scenes=[Object.assign(newScene(),{text:"A beautiful beginning",dialogue:"Hello! Welcome to my video."}),
+        Object.assign(newScene(),{bg:"park",text:"A happy moment",dialogue:"This is a wonderful day!"})];
+renderScenes();
+$("addSceneBtn").onclick=()=>{if(scenes.length>=10){alert("Maximum 10 scenes.");return}scenes.push(newScene());renderScenes()};
+
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function speakLine(text,voice){
+  return new Promise(resolve=>{
+    if(!text||!("speechSynthesis" in window)){setTimeout(resolve,1200);return}
+    const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";
+    u.pitch=voice==="girl"?1.35:0.75;u.rate=1;
+    const voices=speechSynthesis.getVoices();
+    const v=voices.find(v=>/en[-_]IN/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+    if(v)u.voice=v;
+    u.onend=u.onerror=()=>resolve();
+    speechSynthesis.speak(u);
+    setTimeout(resolve,Math.max(2500,text.length*110));
+  });
+}
+async function preview(){
+  const pv=$("preview");pv.style.display="block";
+  pv.querySelectorAll("img,video").forEach(e=>e.remove());
+  $("previewTitle").classList.remove("hidden");
+  $("previewTitle").textContent=$("videoTitle").value||"My Video";
+  $("previewBg").style.background="linear-gradient(135deg,#0f172a,#1d4ed8)";
+  $("previewCap").textContent="";
+  await wait(1600);
+  $("previewTitle").classList.add("hidden");
+  for(const s of scenes){
+    pv.querySelectorAll("img,video").forEach(e=>e.remove());
+    $("previewBg").style.background=backgrounds[s.bg];
+    if(s.mediaUrl){
+      const el=document.createElement(s.mediaType==="video"?"video":"img");
+      el.src=s.mediaUrl;
+      if(s.mediaType==="video"){el.muted=true;el.loop=true;el.playsInline=true;el.play().catch(()=>{})}
+      pv.insertBefore(el,$("previewCap"));
+    }
+    $("previewCap").textContent=(s.text||s.dialogue||"")+(s.mediaUrl?"":" "+bgEmoji[s.bg]);
+    await speakLine(s.dialogue,s.voice);
+    await wait(350);
+  }
+  $("previewCap").textContent="Thanks for watching! ❤️";
+  await wait(1400);
+  $("makerStatus").textContent="Preview finished. Tap Create & Download Video to save your video.";
+}
+$("previewBtn").onclick=preview;
+
+/* Canvas drawing helpers */
+function drawGradient(ctx,w,h,key){
+  const stops={sunset:["#2b1055","#7597de","#ff7e5f","#feb47b"],park:["#0f2027","#2c7a4b","#7bc96f"],night:["#020617","#1e1b4b","#312e81"],rain:["#334155","#64748b","#94a3b8"],beach:["#38bdf8","#7dd3fc","#fde68a"],city:["#111827","#374151","#92400e"],love:["#4a044e","#be185d","#fb7185"]}[key]||["#111","#333"];
+  const g=ctx.createLinearGradient(0,0,0,h);
+  stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c));
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+}
+function wrapText(ctx,text,x,y,maxW,lineH){
+  const words=(text||"").split(/\s+/);let line="",yy=y;
+  for(const word of words){
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=word;yy+=lineH}else line=test;
+  }
+  if(line)ctx.fillText(line,x,yy);
+  return yy;
+}
+function drawCover(ctx,el,w,h,zoom){
+  const iw=el.videoWidth||el.naturalWidth||w,ih=el.videoHeight||el.naturalHeight||h;
+  const scale=Math.max(w/iw,h/ih)*zoom;
+  const dw=iw*scale,dh=ih*scale;
+  ctx.drawImage(el,(w-dw)/2,(h-dh)/2,dw,dh);
+}
+function loadMedia(s){
+  return new Promise(resolve=>{
+    if(!s.mediaUrl)return resolve(null);
+    if(s.mediaType==="video"){
+      const v=document.createElement("video");
+      v.src=s.mediaUrl;v.muted=true;v.loop=true;v.playsInline=true;
+      v.onloadeddata=()=>{v.play().catch(()=>{});resolve(v)};
+      v.onerror=()=>resolve(null);
+    }else{
+      const img=new Image();
+      img.onload=()=>resolve(img);img.onerror=()=>resolve(null);
+      img.src=s.mediaUrl;
+    }
+  });
+}
+function useOneCredit(){
+  if(isPro()){const p=proData();p.left--;store.set("pro",p)}
+  else store.set("free",{day:todayKey(),count:freeUsed()+1});
+  refreshAccount();
+}
+async function createVideo(){
+  if(remaining()<=0){
+    $("makerStatus").textContent=isPro()?"Your Pro videos are finished. Renew Pro to continue.":"You have used today's 5 free videos. Go Pro for 300 videos per month, or come back tomorrow.";
+    say("Your video limit is finished. Go Pro for 300 videos per month.");
+    return;
+  }
+  const btn=$("createBtn");btn.disabled=true;
+  $("progress").style.display="block";
+  const W=1280,H=720;
+  const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext("2d");
+  const stream=canvas.captureStream(30);
+  let audioCtx=null,musicTimer=null,micStream=null;
+  try{
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const dest=audioCtx.createMediaStreamDestination();
+    const gain=audioCtx.createGain();gain.gain.value=0.05;gain.connect(dest);
+    const notes=[261.63,329.63,392,523.25,392,329.63];let ni=0;
+    const playNote=()=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=notes[ni++%notes.length];
+      g.gain.setValueAtTime(0.6,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.9);
+      o.connect(g);g.connect(gain);o.start();o.stop(audioCtx.currentTime+0.95);
+    };
+    playNote();musicTimer=setInterval(playNote,950);
+    dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+    if(scenes.some(s=>s.voice==="mine")){
+      try{
+        micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+        const src=audioCtx.createMediaStreamSource(micStream);
+        const mg=audioCtx.createGain();mg.gain.value=1;src.connect(mg);mg.connect(dest);
+        $("makerStatus").textContent="Recording... speak your dialogue into the microphone.";
+      }catch(e){$("makerStatus").textContent="Microphone was not allowed, so the video will have music and subtitles only."}
+    }
+  }catch(e){}
+  const mime=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||"";
+  if(!window.MediaRecorder){alert("Video recording is not supported in this browser. Please use Google Chrome.");btn.disabled=false;return}
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const done=new Promise(r=>rec.onstop=r);
+  const mediaEls=[];
+  for(const s of scenes)mediaEls.push(await loadMedia(s));
+  const title=$("videoTitle").value.trim()||"My Video";
+  const sceneMs=4000,titleMs=2000,outroMs=1800;
+  const totalMs=titleMs+scenes.length*sceneMs+outroMs;
+  rec.start(250);
+  const start=performance.now();
+  await new Promise(resolve=>{
+    function frame(now){
+      const t=now-start;
+      $("progressBar").style.width=Math.min(100,t/totalMs*100)+"%";
+      ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+      if(t<titleMs){
+        drawGradient(ctx,W,H,"night");
+        ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="900 64px Arial";
+        wrapText(ctx,title,W/2,H/2-20,W-160,76);
+        ctx.font="700 30px Arial";ctx.fillStyle="#67e8f9";
+        ctx.fillText("HIP HOP AI",W/2,H/2+110);
+      }else if(t<titleMs+scenes.length*sceneMs){
+        const idx=Math.floor((t-titleMs)/sceneMs);
+        const local=(t-titleMs-idx*sceneMs)/sceneMs;
+        const s=scenes[idx],el=mediaEls[idx];
+        drawGradient(ctx,W,H,s.bg);
+        if(el){try{drawCover(ctx,el,W,H,1+local*0.08)}catch(e){}}
+        else{ctx.font="190px Arial";ctx.textAlign="center";ctx.fillText(bgEmoji[s.bg],W/2,H/2+40)}
+        const grad=ctx.createLinearGradient(0,H-230,0,H);
+        grad.addColorStop(0,"rgba(0,0,0,0)");grad.addColorStop(1,"rgba(0,0,0,.88)");
+        ctx.fillStyle=grad;ctx.fillRect(0,H-230,W,230);
+        ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="900 44px Arial";
+        ctx.shadowColor="#000";ctx.shadowBlur=12;
+        wrapText(ctx,s.text||s.dialogue||"",W/2,H-118,W-140,54);
+        if(s.dialogue&&s.text){ctx.font="700 32px Arial";ctx.fillStyle="#fde68a";wrapText(ctx,s.dialogue,W/2,H-48,W-140,40)}
+        ctx.shadowBlur=0;
+      }else{
+        drawGradient(ctx,W,H,"love");
+        ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="900 58px Arial";
+        ctx.fillText("Thanks for watching! ❤️",W/2,H/2);
+        ctx.font="700 30px Arial";ctx.fillStyle="#fde68a";
+        ctx.fillText("Made with HIP HOP AI",W/2,H/2+70);
+      }
+      if(t<totalMs)requestAnimationFrame(frame);else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+  rec.stop();await done;
+  clearInterval(musicTimer);
+  if(micStream)micStream.getTracks().forEach(t=>t.stop());
+  if(audioCtx)audioCtx.close().catch(()=>{});
+  const type=rec.mimeType||mime||"video/webm";
+  const ext=type.includes("mp4")?"mp4":"webm";
+  const blob=new Blob(chunks,{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=title.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase()+"-hip-hop-ai."+ext;
+  document.body.appendChild(a);a.click();a.remove();
+  useOneCredit();
+  $("progressBar").style.width="100%";
+  $("makerStatus").innerHTML='✅ Your video is downloading. <a href="'+url+'" download="'+a.download+'">Tap here if the download did not start</a>. Videos left: '+remaining()+".";
+  say("Your video is ready and downloading. You have "+remaining()+" videos left.");
+  btn.disabled=false;
+}
+$("createBtn").onclick=()=>createVideo().catch(e=>{
+  $("makerStatus").textContent="Something went wrong while creating the video. Please try Google Chrome.";
+  $("createBtn").disabled=false;
+});
+
+refreshAccount();
+addMsg("Hello! I am HIP HOP AI 🤖 Tap the microphone and talk to me, or open the Video Maker to create your video.","ai");
+$("subtitle").textContent="Hello! I am HIP HOP AI.";
+</script>
+</body>
+</html>
